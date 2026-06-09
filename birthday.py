@@ -9,6 +9,12 @@ HEIGHT=500
 display_surface=pygame.display.set_mode((WIDTH,HEIGHT))
 pygame.display.set_caption("Birthday greetings")
 
+balloon = pygame.image.load("C:\\Users\\muham\\OneDrive\\Pictures\\Desktop\\Jet learn WANIYA\\Python Game Developer\\images\\galaxy.png") 
+balloon = pygame.transform.scale(balloon, (60, 80))
+
+balloon_x = 200
+balloon_y = 500
+balloon_speed = 2
 running=True
 
 star_bg=pygame.image.load("C:\\Users\\muham\\OneDrive\\Pictures\\Desktop\\Jet learn WANIYA\\pro game developer\\birthday animatiopns\\images\\im3.jpg")
@@ -21,6 +27,7 @@ while running:
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
          running=False
+         display_surface.blit(balloon, (balloon_x, balloon_y))
 
     display_surface.blit(star_bg,(0,0))
     font=pygame.font.SysFont("Aptos",25)
@@ -37,6 +44,11 @@ while running:
     pygame.display.update()
     time.sleep(2)
     
+
+    balloon_y -= balloon_speed
+
+if balloon_y < -100:
+    balloon_y = 500
 
 
 
